@@ -1,0 +1,257 @@
+/* General Body Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f6f8fb;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    animation: fadeIn 0.6s ease-in;
+}
+
+/* Title */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Compact Form Styling */
+.student-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+}
+
+.student-form label {
+    width: 120px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.student-form input,
+.student-form select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+    font-size: 0.9rem;
+    background: white;
+}
+
+.student-form input:focus,
+.student-form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.student-form select {
+    cursor: pointer;
+}
+
+button {
+    grid-column: span 2;
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    justify-self: center;
+    width: 200px;
+}
+
+button:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Table Styling */
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.record-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    font-size: 0.85rem;
+}
+
+.record-table th,
+.record-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.record-table th {
+    background: #007bff;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.record-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.record-table tr:hover {
+    background-color: #e9f5ff;
+}
+
+/* Remarks Styling */
+.passed {
+    color: green;
+    font-weight: bold;
+}
+
+.failed {
+    color: red;
+    font-weight: bold;
+}
+
+/* Success Popup */
+.alert {
+    background: #e8ffe8;
+    color: #2d7a2d;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    width: fit-content;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 2px 6px rgba(0, 128, 0, 0.1);
+    animation: fadeOut 3s ease-in forwards;
+}
+
+/* Delete Link */
+.delete-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 4px 8px;   
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.delete-link:hover {
+    background: #f8d7da;
+}
+
+/* Course-specific colors in table */
+.record-table td:nth-child(6) { /* Course column */
+    font-weight: 600;
+}
+
+.record-table td:nth-child(6):contains("BSIT") {
+    color: #3498db;
+}
+
+.record-table td:nth-child(6):contains("BSBA") {
+    color: #e74c3c;
+}
+
+.record-table td:nth-child(6):contains("BSED") {
+    color: #2ecc71;
+}
+
+/* Animations */
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .student-form {
+        grid-template-columns: 1fr;
+    }
+    
+    button {
+        grid-column: span 1;
+    }
+    
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .record-table {
+        font-size: 0.75rem;
+    }
+    
+    .record-table th,
+    .record-table td {
+        padding: 6px 8px;
+    }
+    
+    /* Hide some columns on mobile for better readability */
+    .record-table th:nth-child(n+8),
+    .record-table td:nth-child(n+8) {
+        display: none;
+    }
+    
+    .record-table th:nth-child(-n+7),
+    .record-table td:nth-child(-n+7) {
+        display: table-cell;
+    }
+    
+    /* Show important columns */
+    .record-table th:nth-child(14),
+    .record-table td:nth-child(14),
+    .record-table th:nth-child(15),
+    .record-table td:nth-child(15),
+    .record-table th:nth-child(16),
+    .record-table td:nth-child(16) {
+        display: table-cell;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .student-form,
+    .alert,
+    .delete-link {
+        display: none;
+    }
+    
+    .container {
+        box-shadow: none;
+        padding: 0;
+    }
+}
